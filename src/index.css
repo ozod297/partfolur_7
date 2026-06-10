@@ -1,0 +1,220 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #07070f;
+  --bg2: #0d0d1a;
+  --card: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+  --text: #f0f0f8;
+  --muted: rgba(240,240,248,0.45);
+  --accent1: #7c5cfc;
+  --accent2: #e85d8a;
+  --accent3: #00d4ff;
+  --grad: linear-gradient(135deg, #7c5cfc 0%, #e85d8a 50%, #ff9a3c 100%);
+  --grad2: linear-gradient(135deg, #00d4ff 0%, #7c5cfc 100%);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden; /* Mobil versiyada qat'iy gorizontal scroll yo'qolishi uchun */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+#cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: var(--grad);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, opacity 0.2s;
+  mix-blend-mode: screen;
+}
+
+#cursor-follower {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(124,92,252,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease, width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+#cursor.hover {
+  width: 20px;
+  height: 20px;
+}
+
+#cursor-follower.hover {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(232,93,138,0.6);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent1);
+  border-radius: 4px;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9989;
+  opacity: 0.4;
+}
+
+section {
+  min-height: 100vh;
+  padding: 100px 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent1);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.gradient-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+button, a {
+  cursor: none;
+}
+
+/* ==========================================================================
+   YANGI RESPONSIVE VA MATN SIG'DIRISH QOIDALARI (Tuzatilgan qismi)
+   ========================================================================== */
+
+/* 1. Sarlavhalar va matnlar bo'linib, kesilib ketmasligi uchun global himoya */
+h1, h2, h3, h4, h5, h6, .section-title, .gradient-text {
+  word-break: keep-all !important;      /* So'zlarni o'rtasidan xunuk bo'lmaydi */
+  overflow-wrap: break-word !important;  /* Juda uzun so'zlarni xavfsiz pastga tushiradi */
+  hyphens: none !important;              /* Chiziqcha qo'yib bo'lishni taqiqlash */
+}
+
+/* 2. Sensorli ekranli qurilmalarda (telefon/planshet) kursorni o'chirish */
+@media (pointer: coarse), (hover: none) {
+  #cursor, 
+  #cursor-follower {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  body, button, a {
+    cursor: auto !important; /* Telefon tizimining o'z sensor rejimini tiklash */
+  }
+}
+
+/* 3. Kichik noutbuklar va planshetlar uchun */
+@media (max-width: 768px) {
+  section {
+    padding: 80px 0;
+  }
+
+  /* "Kod orqali dunyoni o'zgartiraman" kabi yirik sarlavhalarni sig'dirish */
+  .section-title,
+  h1, h2 {
+    font-size: clamp(1.8rem, 7.5vw, 2.5rem) !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* 4. Telefonlar uchun qat'iy sig'dirish qoidalari */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px !important; /* Ekran chetidagi joyni optimal qilish */
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  section {
+    padding: 60px 0;
+  }
+
+  /* "Abdukaharov" familiyasi va boshqa sarlavhalar sig'ishi uchun shrift o'lchami */
+  h1, .hero-title, .section-title {
+    font-size: clamp(1.6rem, 8.5vw, 2.3rem) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.5px !important;
+  }
+
+  /* Barcha paragraflar (ustozingiz haqidagi va boshqa matnlar) chetga chiqmasligi uchun */
+  section p, 
+  .container p, 
+  .skill-desc {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important; /* Matnni majburlab bitta qatorda ushlashni yechadi */
+  }
+
+  /* Clean Code, UI/UX, Performance va boshqa inline div kartochkalar ichki paddingi */
+  .card, 
+  section div[style*="background"],
+  div[style*="border-radius"] {
+    padding: 24px !important; /* Ichki padding sig'ishi uchun biroz kamaytirildi */
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* "10+ Loyihalar", "1+ Yil tajriba" qismlari telefon ekranda siqilmasligi uchun */
+  .about-stats, 
+  .stats-container,
+  div[style*="display: flex"] {
+    flex-wrap: wrap !important; /* Elementlar joy yetmasa avtomat pastga tushadi */
+  }
+}
